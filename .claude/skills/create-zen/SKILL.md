@@ -21,8 +21,9 @@ from memory of it.
 2. **Offer, do not pick.** From `docs/zen.md`'s backlog plus what the
    catalogue shows is missing, offer three or four albums, each with what it
    is, what it needs built and why now, and a recommendation. Formats too
-   (standard 10-minute album, playlist cut, session single). Wait for the
-   pick.
+   (standard 10-minute album, playlist cut, session single). Lean towards
+   more complex, musical productions: DistroKid rejects plain noise
+   (`docs/zen.md`, "Distribution"). Wait for the pick.
 3. **Track list.** Six or so tracks, names in the catalogue's style (two
    evocative words, no dashes), ordered so the album plays as an arc.
    Settle it in chat before writing a spec.
@@ -47,7 +48,9 @@ from memory of it.
    `python -m zen.cover <spec>` and **look at both outputs** next to an old
    cover before handing them over. The site image lands in
    `tinnitus-blog/public/images/` uncommitted.
-9. **Release, then the page.** The user uploads to DistroKid. When they
+9. **Release, then the page.** The user uploads to DistroKid. **Plan B is
+   RouteNote:** an album DistroKid rejects goes there, uploaded by the user
+   with the store settings in `docs/zen.md`, "Distribution". When they
    bring the store links, write `content/zen/<SITE_SLUG>.mdx` per
    `docs/zen.md`, "The site page", build it, show it, and commit and push
    in tinnitus-blog only on their word (a push there deploys production).
@@ -63,7 +66,7 @@ from memory of it.
 - **No long dashes and no curly quotes** in any title, description or page.
 - **No ear close-ups and no text on the cover.** No tinnitushelp.me bar,
   URL or title: stores reject artwork with a URL (dropped 2026-11-22).
-- **Never upload to DistroKid or push the site** for the user.
+- **Never upload to DistroKid or RouteNote, or push the site,** for the user.
 - **Never commit audio.** WAVs and MP3s are git-ignored; finals live in
   `~/Desktop/<SLUG>/final/`.
 - **No AI attribution in any commit.** Both repos are public.

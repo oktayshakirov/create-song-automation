@@ -40,7 +40,7 @@ from page names, so search a platform for the store title.
 | `/zen/quiet-universe` | Quiet Universe | space ambience |
 | `/zen/jungle-stillness` | Jungle Stillness | jungle ambience |
 | `/zen/noise-colors` | Colors of Calm | white, pink, grey, green, brown, sleep brown, all drifting (live 2026-11-21) |
-| `/zen/breathing-chimes` (planned) | Breath and Bell | six breathing patterns marked by chimes over pink (1-4) and brown (5-6); uploaded to DistroKid 2026-11-22; page when the store links come |
+| `/zen/breathing-chimes` (planned) | Breath and Bell | six breathing patterns marked by chimes over pink (1-4) and brown (5-6); rejected by DistroKid 2026-11-24, going to RouteNote as the first test (2026-12-04); page when the store links come |
 
 **The source files of the older albums are gone from disk.** Recorded sounds
 cannot be re-cut; anything new is generated (`zen/noise.py`) or comes from a
@@ -54,7 +54,7 @@ done when its album ships.
 | idea | what | needs | status |
 |---|---|---|---|
 | Noise colours | pink, brown, green, grey, soft white, sleep brown | nothing | **done: Colors of Calm, 2026-11** |
-| Breathing with chimes | noise bed, soft high chime on each inhale, lower one on each exhale, silence on holds. 5-5, 6-6, 4-4-4, 4-4-4-4, 4-8, 4-7-8 | `zen/chime.py` (built 2026-11-22) | **done: Breath and Bell, built 2026-11-22**, page after DistroKid |
+| Breathing with chimes | noise bed, soft high chime on each inhale, lower one on each exhale, silence on holds. 5-5, 6-6, 4-4-4, 4-4-4-4, 4-8, 4-7-8 | `zen/chime.py` (built 2026-11-22) | **done: Breath and Bell, built 2026-11-22**, page after RouteNote |
 | Breathing, volume 2 | the two patterns left out: 6-6-6-6 and the physiological sigh (as short repeated sets with rests), maybe over white or green | nothing (`zen/chime.py`) | open |
 | Starlight accents | white or pink noise with sparse, quiet high melodic accents (music box, glass, celesta) at irregular 20-60 s gaps, so nothing sounds looped. Closest to the user's "white noise with little high-pitched melodies" | `zen.chime.strike` plus a random scheduler (and a few more pitches) | open, now cheap: the synth exists |
 | Notched, volume 2 | notches at 3, 4, 10, 11 and 12 kHz, plus a notched pink at 6 kHz. Covers 3 to 12 kHz with volume 1 | nothing (`Bed(notch_hz=)`) | open. Same careful framing as volume 1 |
@@ -179,12 +179,31 @@ to 3:2, which works when the subject sits mid-height as the prompt asks. `python
 
 | file | size | for |
 |---|---|---|
-| `~/Desktop/<SLUG>/cover/<SLUG>-cover-3000.jpg` | 3000x3000, q95, no text | DistroKid |
+| `~/Desktop/<SLUG>/cover/<SLUG>-cover-3000.jpg` | 3000x3000, q95, no text | DistroKid or RouteNote |
 | `~/Coding/tinnitus-blog/public/images/<SITE_SLUG>.jpg` | 1200x800, q80, ~75 KB | the /zen page (shown 16:9 and 4:3 with object-fit cover, and as the share image) |
 
-## DistroKid
+## Distribution
 
-The user uploads; never upload for them.
+**DistroKid first, RouteNote as plan B** (the user, 2026-12-04). The user
+uploads to both; never upload for them.
+
+- **Why a plan B:** DistroKid rejected Breath and Bell on 2026-11-24 as "not
+  music". Its rule excludes white noise, ASMR, nature sounds, sound effects
+  and background music. Earlier albums got through, Colors of Calm days
+  before, so approval is not predictable.
+- **Make DistroKid albums more complex:** real melodic or harmonic material,
+  not a bed with accents. Chimes over noise were not enough.
+- **Rejected by DistroKid: upload that album to RouteNote** (free plan, keeps
+  85%), not to DistroKid again. Never put an album that is live through one
+  on the other: duplicates.
+- **RouteNote stores:** untick iTunes/Apple Music, Shazam, Gracenote, Facebook
+  and YouTube Content ID, which refuse noise. So no Apple Music link on the
+  /zen page. `StreamingPlatforms` in tinnitus-blog always draws all five
+  icons: make it skip a missing link before the first such page.
+- **RouteNote is slow:** user reviews report 1 to 3 months in moderation.
+  Payout minimum is $50. Update this section with how Breath and Bell went.
+
+### Upload settings (both)
 
 - The six (or so) WAVs plus the 3000 cover (no URL or any text on it:
   stores reject that). Track titles exactly as in the
