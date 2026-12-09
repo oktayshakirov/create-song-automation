@@ -37,7 +37,7 @@ from zen.noise import Bed
 
 TITLE = "Between Breaths"         # built as "Breath and Bell"; renamed 2026-12-04
 SLUG = "between-breaths"
-SITE_SLUG = "breathing-chimes"      # /zen/breathing-chimes, public/images/breathing-chimes.jpg
+SITE_SLUG = "between-breaths"       # /zen/between-breaths, public/images/between-breaths.jpg
 
 DRIFT = 1.5
 BED = Bed("pink", drift_db=DRIFT)
