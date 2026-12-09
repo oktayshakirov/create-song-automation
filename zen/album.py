@@ -6,7 +6,7 @@
 A spec is a small Python file with TITLE, SLUG and TRACKS, a list of
 `Track(n, title, bed, seed)` (see `zen/albums/colors_of_calm.py`), plus an
 optional `chimes=Chimes(...)` that strikes a breathing pattern over the bed
-(`zen/chime.py`, `zen/albums/breath_and_bell.py`). Output goes
+(`zen/chime.py`, `zen/albums/between_breaths.py`). Output goes
 to `~/Desktop/<SLUG>/previews` (2-minute MP3s, the audition) or `/final`
 (10-minute 44.1 kHz 16-bit WAVs, the DistroKid upload), each with a
 `measurements.json`.

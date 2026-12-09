@@ -40,7 +40,7 @@ from page names, so search a platform for the store title.
 | `/zen/quiet-universe` | Quiet Universe | space ambience |
 | `/zen/jungle-stillness` | Jungle Stillness | jungle ambience |
 | `/zen/noise-colors` | Colors of Calm | white, pink, grey, green, brown, sleep brown, all drifting (live 2026-11-21) |
-| `/zen/breathing-chimes` (planned) | Breath and Bell | six breathing patterns marked by chimes over pink (1-4) and brown (5-6); rejected by DistroKid 2026-11-24, going to RouteNote as the first test (2026-12-04); page when the store links come |
+| `/zen/breathing-chimes` (planned) | Between Breaths | six breathing patterns marked by chimes over pink (1-4) and brown (5-6). Built as Breath and Bell, rejected by DistroKid 2026-11-24, renamed and submitted to RouteNote 2026-12-09 (UPC 5064209356486, pending moderation); page when the store links come |
 
 **The source files of the older albums are gone from disk.** Recorded sounds
 cannot be re-cut; anything new is generated (`zen/noise.py`) or comes from a
@@ -54,7 +54,7 @@ done when its album ships.
 | idea | what | needs | status |
 |---|---|---|---|
 | Noise colours | pink, brown, green, grey, soft white, sleep brown | nothing | **done: Colors of Calm, 2026-11** |
-| Breathing with chimes | noise bed, soft high chime on each inhale, lower one on each exhale, silence on holds. 5-5, 6-6, 4-4-4, 4-4-4-4, 4-8, 4-7-8 | `zen/chime.py` (built 2026-11-22) | **done: Breath and Bell, built 2026-11-22**, page after RouteNote |
+| Breathing with chimes | noise bed, soft high chime on each inhale, lower one on each exhale, silence on holds. 5-5, 6-6, 4-4-4, 4-4-4-4, 4-8, 4-7-8 | `zen/chime.py` (built 2026-11-22) | **done: Between Breaths (built as Breath and Bell 2026-11-22)**, page after RouteNote |
 | Breathing, volume 2 | the two patterns left out: 6-6-6-6 and the physiological sigh (as short repeated sets with rests), maybe over white or green | nothing (`zen/chime.py`) | open |
 | Starlight accents | white or pink noise with sparse, quiet high melodic accents (music box, glass, celesta) at irregular 20-60 s gaps, so nothing sounds looped. Closest to the user's "white noise with little high-pitched melodies" | `zen.chime.strike` plus a random scheduler (and a few more pitches) | open, now cheap: the synth exists |
 | Notched, volume 2 | notches at 3, 4, 10, 11 and 12 kHz, plus a notched pink at 6 kHz. Covers 3 to 12 kHz with volume 1 | nothing (`Bed(notch_hz=)`) | open. Same careful framing as volume 1 |
@@ -201,7 +201,30 @@ uploads to both; never upload for them.
   /zen page. `StreamingPlatforms` in tinnitus-blog always draws all five
   icons: make it skip a missing link before the first such page.
 - **RouteNote is slow:** user reviews report 1 to 3 months in moderation.
-  Payout minimum is $50. Update this section with how Breath and Bell went.
+  Payout minimum is $50. Update this section with how Between Breaths went
+  (submitted 2026-12-09).
+
+### RouteNote upload (learned on Between Breaths, 2026-12-09)
+
+- **Audio is MP3 320 or FLAC 44.1 kHz only, no WAV.** Convert the finals:
+  `ffmpeg -i NN.wav -c:a flac -sample_fmt s16 NN.flac` into
+  `~/Desktop/<SLUG>/flac/`. Noise barely compresses (about 80 MB a track).
+- **The user attaches the audio.** Each track is far over the browser
+  tool's 10 MB upload limit, and Chrome holds a page's fetch from localhost
+  behind its local network permission. Claude fills the rest: album details,
+  track rows and titles, cover, stores.
+- **Artist SHA Beats, linked to the existing Spotify profile**
+  (`0veyQeAcyLxXfbbnZpa3mf`, the same as the DistroKid albums). Pick it from
+  the search list; never "Create a new profile". Songwriter, producer: the
+  user's legal name. Label and both copyright lines: SHA Beats. Genre New Age
+  (no Ambient). Audio language None. A contributor is required.
+- **Stores off:** iTunes & Apple Music, Meta, TikTok, YouTube Content ID.
+  Shazam and Gracenote are not on the list. Territories blank = worldwide.
+- **Smart Review** flagged one chime track as a "karaoke or instrumental
+  version" and four common titles as "already used". Both are advisory: keep
+  the titles, add a one-line moderator note that it is an original.
+- **Final page:** the terms box and "Distribute Free" (85%) are the user's
+  clicks. Audio and stores lock after it; metadata stays editable 30 days.
 
 ### Upload settings (both)
 

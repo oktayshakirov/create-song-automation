@@ -1,4 +1,4 @@
-"""Breath and Bell - six breathing patterns, each marked by soft chimes over
+"""Between Breaths - six breathing patterns, each marked by soft chimes over
 a noise bed: a high chime where the inhale starts, a lower one where the
 exhale starts, nothing on the holds.
 
@@ -35,8 +35,8 @@ from zen.album import Track
 from zen.chime import Breath, Chimes
 from zen.noise import Bed
 
-TITLE = "Breath and Bell"
-SLUG = "breath-and-bell"
+TITLE = "Between Breaths"         # built as "Breath and Bell"; renamed 2026-12-04
+SLUG = "between-breaths"
 SITE_SLUG = "breathing-chimes"      # /zen/breathing-chimes, public/images/breathing-chimes.jpg
 
 DRIFT = 1.5
