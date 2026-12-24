@@ -41,7 +41,7 @@ from page names, so search a platform for the store title.
 | `/zen/jungle-stillness` | Jungle Stillness | jungle ambience |
 | `/zen/noise-colors` | Colors of Calm | white, pink, grey, green, brown, sleep brown, all drifting (live 2026-11-21) |
 | `/zen/between-breaths` (planned) | Between Breaths | six breathing patterns marked by chimes over pink (1-4) and brown (5-6). Built as Breath and Bell, rejected by DistroKid 2026-11-24, renamed and submitted to RouteNote 2026-12-09 (UPC 5064209356486, pending moderation); page when the store links come |
-| `/zen/wandering-chimes` (planned) | Wandering Chimes | eight generated melodies (glass, celesta, harp, music box, bells) over pads, 40:42, no noise. Rendered 2026-12-24, not uploaded yet |
+| `/zen/wandering-chimes` (planned) | Wandering Chimes | eight generated melodies (glass, celesta, harp, music box, bells) over pads, 40:42, no noise. Rendered 2026-12-24; DistroKid form filled 2026-12-25, the user submits it. Page when the store links come |
 
 **The source files of the older albums are gone from disk.** Recorded sounds
 cannot be re-cut; anything new is generated (`zen/noise.py`) or comes from a
@@ -56,7 +56,7 @@ done when its album ships.
 |---|---|---|---|
 | Noise colours | pink, brown, green, grey, soft white, sleep brown | nothing | **done: Colors of Calm, 2026-11** |
 | Breathing with chimes | noise bed, soft high chime on each inhale, lower one on each exhale, silence on holds. 5-5, 6-6, 4-4-4, 4-4-4-4, 4-8, 4-7-8 | `zen/chime.py` (built 2026-11-22) | **done: Between Breaths (built as Breath and Bell 2026-11-22)**, page after RouteNote |
-| Wandering chimes | bells, harp and glass playing generated melodies that never loop, over warm pads, no noise at all. Eight tracks of about 5 minutes, each in its own key | `zen/melody.py` (built 2026-12-24) | **done: Wandering Chimes, finals rendered 2026-12-24**; cover, DistroKid upload and page to come |
+| Wandering chimes | bells, harp and glass playing generated melodies that never loop, over warm pads, no noise at all. Eight tracks of about 5 minutes, each in its own key | `zen/melody.py` (built 2026-12-24) | **done: Wandering Chimes, finals and cover 2026-12-25**; the user submits it to DistroKid, page after approval |
 | Breathing, volume 2 | the two patterns left out: 6-6-6-6 and the physiological sigh (as short repeated sets with rests), maybe over white or green | nothing (`zen/chime.py`) | open |
 | Starlight accents | white or pink noise with sparse, quiet high melodic accents (music box, glass, celesta) at irregular 20-60 s gaps, so nothing sounds looped. Closest to the user's "white noise with little high-pitched melodies" | `zen.chime.strike` plus a random scheduler (and a few more pitches) | open, now cheap: the synth exists |
 | Notched, volume 2 | notches at 3, 4, 10, 11 and 12 kHz, plus a notched pink at 6 kHz. Covers 3 to 12 kHz with volume 1 | nothing (`Bed(notch_hz=)`) | open. Same careful framing as volume 1 |
@@ -258,6 +258,26 @@ uploads to both; never upload for them.
   the titles, add a one-line moderator note that it is an original.
 - **Final page:** the terms box and "Distribute Free" (85%) are the user's
   clicks. Audio and stores lock after it; metadata stays editable 30 days.
+
+### DistroKid upload (learned on Wandering Chimes, 2026-12-25)
+
+The user asked Claude to fill the form in Chrome (`distrokid.com/new/`).
+
+- **Audio over 10 MB cannot be attached by the browser tool.** Undithered
+  16-bit FLAC (`aresample=44100:dither_method=none`) is 2 to 3 MB smaller
+  than a dithered one and 95 dB below the finals in difference: six of
+  eight 5-minute tracks fit. The user drops the rest in. Share
+  `~/Desktop/<SLUG>` with the session first.
+- **Upload one file per call**, and set the number of songs before anything
+  else: it rebuilds the form.
+- **"Copy to all tracks" does nothing for the Apple Music credits.** Set the
+  role and name on every track; the badge must read "Complete". Same credits
+  as Quiet Universe: Synthesizer and Producer, SHA Beats.
+- **AI questions:** artwork Yes (ChatGPT); each song Yes, "Music (composed by
+  AI)", applied to all.
+- Genre New Age (no Ambient). The plan releases "today", no date to pick.
+- **The mandatory checkboxes and the final button need the user's yes**: they
+  are statements about rights and the distribution agreement.
 
 ### Upload settings (both)
 
