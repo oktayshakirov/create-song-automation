@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.4.0
+
+2026-12-24: generated melodies for zen albums.
+
+- `zen.melody`: bells, glass, harp and celesta playing a 1/f melody that
+  never loops, over a slow pad progression with a chord arpeggio and a hall
+  reverb. No noise in it: DistroKid takes music, not noise.
+- `zen.album` tracks take `melody=` and their own `minutes=`, render four at
+  a time, and `--only 7,8` re-renders single tracks.
+- Wandering Chimes: the first album built on it.
+
 ## 0.3.0
 
 2026-11-22: chimes for zen albums.

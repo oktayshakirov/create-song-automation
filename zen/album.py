@@ -6,7 +6,9 @@
 A spec is a small Python file with TITLE, SLUG and TRACKS, a list of
 `Track(n, title, bed, seed)` (see `zen/albums/colors_of_calm.py`), plus an
 optional `chimes=Chimes(...)` that strikes a breathing pattern over the bed
-(`zen/chime.py`, `zen/albums/between_breaths.py`). Output goes
+(`zen/chime.py`, `zen/albums/between_breaths.py`). A music track has
+`melody=Melody(...)` instead of a bed, and its own `minutes`
+(`zen/melody.py`, `zen/albums/wandering_chimes.py`). Output goes
 to `~/Desktop/<SLUG>/previews` (2-minute MP3s, the audition) or `/final`
 (10-minute 44.1 kHz 16-bit WAVs, the DistroKid upload), each with a
 `measurements.json`.
@@ -24,6 +26,7 @@ import importlib.util
 import json
 import re
 import subprocess
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, replace
 from pathlib import Path
 
@@ -31,25 +34,32 @@ import numpy as np
 import soundfile as sf
 
 from zen.chime import Chimes, mix
+from zen.melody import Melody, render_melody
 from zen.noise import SR, Bed, band_energy, render
 
 TARGET_LUFS = -18.0
 PEAK_CEILING_DB = -1.5
+WORKERS = 4         # tracks rendered at once; each holds a few hundred MB
 
 
 @dataclass(frozen=True)
 class Track:
     n: int
     title: str
-    bed: Bed
+    bed: Bed | None
     seed: int
     chimes: Chimes | None = None
+    melody: Melody | None = None
+    minutes: float | None = None    # overrides --minutes in a final
 
 
 def build(t: Track, dur: float) -> tuple[np.ndarray, dict]:
     """The track's audio and what to report about it beyond the mastering:
     for a chime track, the bed's own bands (so the copy can say what the
-    chimes add) and the number of whole breaths."""
+    chimes add) and the number of whole breaths; for a melody track, how many
+    chords, notes and pitches it plays."""
+    if t.melody is not None:
+        return render_melody(dur, t.melody, t.seed)
     x = render(dur, t.bed, t.seed)
     if t.chimes is None:
         return x, {}
@@ -92,6 +102,12 @@ def master(x: np.ndarray, out: Path, mp3: bool) -> dict:
             **band_energy(x[int(min(30, len(x) / SR / 4) * SR):])}
 
 
+def job(a: tuple[Track, float, Path, bool]) -> dict:
+    t, dur, out, mp3 = a
+    x, extra = build(t, dur)
+    return {**master(x, out, mp3), "seconds": round(dur, 1), **extra}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -103,32 +119,38 @@ def main() -> None:
     ap.add_argument("--variant", action="append", default=[], metavar="N:FIELD=VALUE",
                     help="preview an extra version of track N with one Bed field "
                          "changed, e.g. 2:drift_db=1.5 (repeatable)")
+    ap.add_argument("--only", default="", metavar="N,N",
+                    help="render just these tracks, keeping the others' measurements")
     a = ap.parse_args()
 
     spec = load_spec(a.spec)
     root = Path(f"~/Desktop/{spec.SLUG}").expanduser() / ("previews" if a.preview else "final")
-    dur = 120.0 if a.preview else a.minutes * 60
     ext = "mp3" if a.preview else "wav"
-    rows = []
-    for t in spec.TRACKS:
-        x, extra = build(t, dur)
-        rows.append({**master(x, root / f"{t.n:02d} {t.title}.{ext}", a.preview), **extra})
-
+    jobs = [(t, 120.0 if a.preview else (t.minutes or a.minutes) * 60,
+             root / f"{t.n:02d} {t.title}.{ext}", a.preview) for t in spec.TRACKS
+            if not a.only or str(t.n) in a.only.split(",")]
     for v in a.variant if a.preview else []:
         n, kv = v.split(":", 1)
         field, value = kv.split("=", 1)
         t = next(t for t in spec.TRACKS if t.n == int(n))
-        # A field name is looked up on the bed first, then on the chimes.
-        part = "bed" if hasattr(t.bed, field) else "chimes"
+        # A field name is looked up on the bed, then the chimes, then the melody.
+        part = next(p for p in ("bed", "chimes", "melody") if hasattr(getattr(t, p), field))
         obj = getattr(t, part)
         cur = getattr(obj, field)
         obj = replace(obj, **{field: type(cur)(value) if cur is not None else float(value)})
-        x, extra = build(replace(t, **{part: obj}), dur)
-        rows.append({**master(x, root / f"{t.n:02d} {t.title} ({field} {value}).mp3", True),
-                     **extra})
+        jobs.append((replace(t, **{part: obj}), 120.0,
+                     root / f"{t.n:02d} {t.title} ({field} {value}).mp3", True))
+
+    with ProcessPoolExecutor(max_workers=WORKERS) as ex:
+        rows = list(ex.map(job, jobs))
 
     print(json.dumps(rows, indent=1))
-    (root / "measurements.json").write_text(json.dumps(rows, indent=1))
+    log = root / "measurements.json"
+    if a.only and log.exists():
+        new = {r["file"] for r in rows}
+        rows = sorted([r for r in json.loads(log.read_text()) if r["file"] not in new] + rows,
+                      key=lambda r: r["file"])
+    log.write_text(json.dumps(rows, indent=1))
 
 
 if __name__ == "__main__":

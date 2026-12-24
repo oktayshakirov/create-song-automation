@@ -41,6 +41,7 @@ from page names, so search a platform for the store title.
 | `/zen/jungle-stillness` | Jungle Stillness | jungle ambience |
 | `/zen/noise-colors` | Colors of Calm | white, pink, grey, green, brown, sleep brown, all drifting (live 2026-11-21) |
 | `/zen/between-breaths` (planned) | Between Breaths | six breathing patterns marked by chimes over pink (1-4) and brown (5-6). Built as Breath and Bell, rejected by DistroKid 2026-11-24, renamed and submitted to RouteNote 2026-12-09 (UPC 5064209356486, pending moderation); page when the store links come |
+| `/zen/wandering-chimes` (planned) | Wandering Chimes | eight generated melodies (glass, celesta, harp, music box, bells) over pads, 40:42, no noise. Rendered 2026-12-24, not uploaded yet |
 
 **The source files of the older albums are gone from disk.** Recorded sounds
 cannot be re-cut; anything new is generated (`zen/noise.py`) or comes from a
@@ -55,6 +56,7 @@ done when its album ships.
 |---|---|---|---|
 | Noise colours | pink, brown, green, grey, soft white, sleep brown | nothing | **done: Colors of Calm, 2026-11** |
 | Breathing with chimes | noise bed, soft high chime on each inhale, lower one on each exhale, silence on holds. 5-5, 6-6, 4-4-4, 4-4-4-4, 4-8, 4-7-8 | `zen/chime.py` (built 2026-11-22) | **done: Between Breaths (built as Breath and Bell 2026-11-22)**, page after RouteNote |
+| Wandering chimes | bells, harp and glass playing generated melodies that never loop, over warm pads, no noise at all. Eight tracks of about 5 minutes, each in its own key | `zen/melody.py` (built 2026-12-24) | **done: Wandering Chimes, finals rendered 2026-12-24**; cover, DistroKid upload and page to come |
 | Breathing, volume 2 | the two patterns left out: 6-6-6-6 and the physiological sigh (as short repeated sets with rests), maybe over white or green | nothing (`zen/chime.py`) | open |
 | Starlight accents | white or pink noise with sparse, quiet high melodic accents (music box, glass, celesta) at irregular 20-60 s gaps, so nothing sounds looped. Closest to the user's "white noise with little high-pitched melodies" | `zen.chime.strike` plus a random scheduler (and a few more pitches) | open, now cheap: the synth exists |
 | Notched, volume 2 | notches at 3, 4, 10, 11 and 12 kHz, plus a notched pink at 6 kHz. Covers 3 to 12 kHz with volume 1 | nothing (`Bed(notch_hz=)`) | open. Same careful framing as volume 1 |
@@ -66,7 +68,9 @@ treated as spam by Spotify and DistroKid.
 
 ## Formats
 
-- **Standard album:** 5 to 7 tracks of about 10 minutes. Every album so far.
+- **Standard album:** 5 to 7 tracks of about 10 minutes. Every noise album.
+- **Music album:** 8 tracks of 4:30 to 5:50, each its own length
+  (`Track(minutes=)`). Wandering Chimes, 2026-12.
 - **Playlist cut:** the same beds at 3 to 4 minutes. Reportedly Spotify pays
   no royalties on noise tracks under 2 minutes and none on any track below
   1,000 streams a year. Verify both against Spotify's current rules before
@@ -120,6 +124,26 @@ starts, holds silent. A spec adds it as `Track(..., chimes=Chimes(...))`;
   lightly, so mastering lifts a brown track (and its chimes) more to reach
   -18. Still under the -1.5 ceiling; a louder chime over brown may hit it
   and stop short of -18 LUFS.
+
+## Melodies
+
+`zen/melody.py` (built for Wandering Chimes, 2026-12-24): a 1/f melody over a
+slow chord progression, an arpeggio as each chord arrives, and a hall reverb.
+A spec adds it as `Track(n, title, None, seed, minutes=, melody=Melody(...))`.
+Voices: glass, bell, harp, celesta, musicbox; `reply=` gives the answering
+phrases a second voice.
+
+- **The user approved it from two 90 s samples** (the bright end and the dark
+  end) and skipped the per-track previews: "They sound good. You can just
+  create the album." Two samples at the extremes are enough for a music album.
+- **Check chords against the scale.** A melody note a half step above a held
+  chord note is harsh, and it only shows up when the random line lands on it:
+  -2,5,10,14 under a minor pentatonic did, twice in five minutes, and the
+  short sample missed it. `tests/test_zen.py` walks every track of the spec.
+- **Measure bands over the whole track**, not 30 s: Soft Cascade read 7.2% in
+  1-4 kHz in a 30 s window and 2.9% overall.
+- **It is not a masker:** nothing above 4 kHz on any track.
+- `--only 7,8` re-renders single tracks; all eight take about 40 s.
 
 ## Mastering
 
@@ -191,6 +215,15 @@ uploads to both; never upload for them.
   music". Its rule excludes white noise, ASMR, nature sounds, sound effects
   and background music. Earlier albums got through, Colors of Calm days
   before, so approval is not predictable.
+- **DistroKid's own help page (read through search excerpts 2026-12-24, the
+  page itself blocks automated loading):** it does not distribute ASMR, white
+  noise, guided meditation or pure spoken word (audiobooks, speeches). So
+  every noise-led idea in the backlog (breathing volume 2, notched volume 2,
+  sleep edition) goes to RouteNote from the start; only music goes to
+  DistroKid. Ambient music has got through (Quiet Universe), no guarantee.
+- **AI credits:** the DistroKid upload form asks what AI made (lyrics,
+  melody, all or part of the audio). Answer it truthfully. Fully AI-generated
+  songs earn nothing from YouTube Premium streams.
 - **Make DistroKid albums more complex:** real melodic or harmonic material,
   not a bed with accents. Chimes over noise were not enough.
 - **Rejected by DistroKid: upload that album to RouteNote** (free plan, keeps

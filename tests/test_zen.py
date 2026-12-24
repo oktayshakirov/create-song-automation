@@ -2,7 +2,9 @@
 the chimes land on the breath. Fast, no network, no ffmpeg."""
 
 import numpy as np
+import pytest
 
+from zen.melody import Melody, compose, render_melody
 from zen.noise import Bed, band_energy, drift_env, render, SR
 
 
@@ -79,3 +81,41 @@ def test_chimes_sit_level_db_over_the_bed():
     rms = np.sqrt(np.mean(bed[k:-k] ** 2))
     added = np.max(np.abs((x - bed)))
     assert abs(20 * np.log10(added / rms) - 6.0) < 0.1
+
+
+def _chord_at(score, t):
+    return next(c[2] for c in reversed(score["chords"]) if c[0] <= t)
+
+
+@pytest.mark.parametrize("seed", [1, 2, 3, 211])
+def test_melody_wanders_without_looping_or_clashing(seed):
+    m = Melody()
+    s = compose(300, m, seed)
+    line = [p for _, p, *_ in s["melody"]]
+    assert all(m.low <= p <= m.top for p in line)
+    # nothing a half step above a chord note under it
+    assert not any((p - c) % 12 == 1 for t, p, *_ in s["melody"] for c in _chord_at(s, t + 0.1))
+    runs = [tuple(line[i:i + 8]) for i in range(len(line) - 8)]
+    assert len(runs) == len(set(runs))
+    assert s["chords"][-1][2] == s["chords"][0][2]          # ends on the home chord
+    assert 280 < s["melody"][-1][0] < 292                   # and plays nearly to the end
+
+
+def test_melody_renders_reproducibly_and_does_not_clip():
+    a, info = render_melody(30, Melody(), 7)
+    b, _ = render_melody(30, Melody(), 7)
+    assert np.array_equal(a, b) and a.shape == (30 * SR, 2)
+    assert np.max(np.abs(a)) <= 0.901 and info["melody_notes"] > 5
+
+
+def test_wandering_chimes_tracks_are_distinct_and_clean():
+    from zen.albums.wandering_chimes import TRACKS
+    assert len({t.seed for t in TRACKS}) == len({t.title for t in TRACKS}) == 8
+    assert len({t.melody.key % 12 for t in TRACKS}) == 8    # every track in its own key
+    for t in TRACKS:
+        dur = t.minutes * 60
+        s = compose(dur, t.melody, t.seed)
+        clash = [(round(at), p) for at, p, *_ in s["melody"]
+                 if any((p - c) % 12 == 1 for c in _chord_at(s, at + 0.1))]
+        assert not clash, (t.title, clash)
+        assert s["melody"][-1][0] > dur - 28, t.title       # no long empty ending
