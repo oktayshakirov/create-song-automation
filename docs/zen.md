@@ -41,7 +41,7 @@ from page names, so search a platform for the store title.
 | `/zen/jungle-stillness` | Jungle Stillness | jungle ambience |
 | `/zen/noise-colors` | Colors of Calm | white, pink, grey, green, brown, sleep brown, all drifting (live 2026-11-21) |
 | `/zen/between-breaths` (planned) | Between Breaths | six breathing patterns marked by chimes over pink (1-4) and brown (5-6). Built as Breath and Bell, rejected by DistroKid 2026-11-24, renamed and submitted to RouteNote 2026-12-09 (UPC 5064209356486, pending moderation); page when the store links come |
-| `/zen/wandering-chimes` (planned) | Wandering Chimes | eight generated melodies (glass, celesta, harp, music box, bells) over pads, 40:42, no noise. Rendered 2026-12-24; DistroKid form filled 2026-12-25, the user submits it. Page when the store links come |
+| `/zen/wandering-chimes` (planned) | Wandering Chimes | eight generated melodies (glass, celesta, harp, music box, bells) over pads, 40:42, no noise. Rendered 2026-12-24; submitted to DistroKid 2026-12-25, pending approval. Site image is in place, page when the store links come |
 
 **The source files of the older albums are gone from disk.** Recorded sounds
 cannot be re-cut; anything new is generated (`zen/noise.py`) or comes from a
@@ -56,7 +56,7 @@ done when its album ships.
 |---|---|---|---|
 | Noise colours | pink, brown, green, grey, soft white, sleep brown | nothing | **done: Colors of Calm, 2026-11** |
 | Breathing with chimes | noise bed, soft high chime on each inhale, lower one on each exhale, silence on holds. 5-5, 6-6, 4-4-4, 4-4-4-4, 4-8, 4-7-8 | `zen/chime.py` (built 2026-11-22) | **done: Between Breaths (built as Breath and Bell 2026-11-22)**, page after RouteNote |
-| Wandering chimes | bells, harp and glass playing generated melodies that never loop, over warm pads, no noise at all. Eight tracks of about 5 minutes, each in its own key | `zen/melody.py` (built 2026-12-24) | **done: Wandering Chimes, finals and cover 2026-12-25**; the user submits it to DistroKid, page after approval |
+| Wandering chimes | bells, harp and glass playing generated melodies that never loop, over warm pads, no noise at all. Eight tracks of about 5 minutes, each in its own key | `zen/melody.py` (built 2026-12-24) | **done: Wandering Chimes, finals and cover 2026-12-25**; submitted to DistroKid 2026-12-25, page after approval |
 | Breathing, volume 2 | the two patterns left out: 6-6-6-6 and the physiological sigh (as short repeated sets with rests), maybe over white or green | nothing (`zen/chime.py`) | open |
 | Starlight accents | white or pink noise with sparse, quiet high melodic accents (music box, glass, celesta) at irregular 20-60 s gaps, so nothing sounds looped. Closest to the user's "white noise with little high-pitched melodies" | `zen.chime.strike` plus a random scheduler (and a few more pitches) | open, now cheap: the synth exists |
 | Notched, volume 2 | notches at 3, 4, 10, 11 and 12 kHz, plus a notched pink at 6 kHz. Covers 3 to 12 kHz with volume 1 | nothing (`Bed(notch_hz=)`) | open. Same careful framing as volume 1 |
