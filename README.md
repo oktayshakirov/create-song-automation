@@ -6,8 +6,7 @@ it on your own machine with ACE-Step 1.5, for free, with every take
 reproducible by seed. The same repo builds sound-therapy albums for
 [tinnitushelp.me](https://www.tinnitushelp.me/zen) (see [Zen albums](#zen-albums)).
 
-Sibling projects: [audio-book-automation](https://github.com/oktayshakirov/audio-book-automation),
-[video-edit-automation](https://github.com/oktayshakirov/video-edit-automation).
+Sibling project: [audio-book-automation](https://github.com/oktayshakirov/audio-book-automation).
 
 ## What it does
 
@@ -148,7 +147,6 @@ projects/<song>/
   SOURCES.md           a row per factual claim a joke rests on
   song.md              the lyric sheet
 docs/                  the rules, once
-.claude/skills/        /create-song, /create-zen
 tests/                 fast checks, never touch the network
 ```
 

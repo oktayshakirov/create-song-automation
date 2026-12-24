@@ -2,7 +2,7 @@
 
 Funny, catchy AI songs about trending topics, rendered locally with ACE-Step
 1.5, and sound-therapy albums for tinnitushelp.me. The workflows are the
-`/create-song` and `/create-zen` skills (`.claude/skills/`), and the rules are
+`/create-song` and `/create-zen` skills (kept in a private repo), and the rules are
 in `docs/`, starting at `docs/workflow.md` for songs and `docs/zen.md` for
 albums. Read them, rather than working from memory.
 
